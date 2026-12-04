@@ -1,0 +1,476 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #payment-receipt,
+  #payment-receipt * {
+    visibility: visible !important;
+  }
+
+  #payment-receipt {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+}
+
+/* ========================================
+   QUICKPAY PREMIUM GLOBAL STYLES
+======================================== */
+
+:root {
+  font-family: "Inter", Arial, sans-serif;
+  color: #0f172a;
+  background-color: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page styling */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+/* Make buttons feel interactive */
+button {
+  cursor: pointer;
+  transition-property:
+    background-color,
+    border-color,
+    color,
+    box-shadow,
+    opacity,
+    transform;
+  transition-duration: 200ms;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Form inputs */
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Text selection */
+::selection {
+  background: #a7f3d0;
+  color: #064e3b;
+}
+
+/* Keyboard focus visibility */
+:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   QUICKPAY CUSTOMER PAYMENT ANIMATIONS
+======================================== */
+
+/* Success icon entrance */
+@keyframes qpSuccessPop {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+
+  55% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+
+  75% {
+    transform: scale(0.94);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.qp-success-pop {
+  animation: qpSuccessPop 650ms
+    cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Animated success glow */
+@keyframes qpSuccessGlow {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  60% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.25);
+    opacity: 0.4;
+  }
+}
+
+.qp-success-glow {
+  animation: qpSuccessGlow 900ms ease-out both;
+}
+
+/* Checkmark entrance */
+@keyframes qpCheckmark {
+  from {
+    transform: scale(0.4) rotate(-25deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.qp-checkmark {
+  animation: qpCheckmark 500ms ease-out 180ms both;
+}
+
+/* Text entrance */
+@keyframes qpFadeUp {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.qp-fade-up {
+  animation: qpFadeUp 650ms ease-out both;
+}
+
+/* Processing dots */
+@keyframes qpLoadingDot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  40% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+.qp-loading-dot {
+  animation: qpLoadingDot 1s ease-in-out infinite;
+}
+
+/* Celebration confetti */
+@keyframes qpConfetti {
+  0% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(var(--dx), var(--dy))
+      rotate(540deg)
+      scale(0.8);
+
+    opacity: 0;
+  }
+}
+
+.qp-confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+
+  animation: qpConfetti 1100ms
+    ease-out var(--delay) both;
+}
+
+/* Respect users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .qp-success-pop,
+  .qp-success-glow,
+  .qp-checkmark,
+  .qp-fade-up,
+  .qp-loading-dot,
+  .qp-confetti {
+    animation: none !important;
+  }
+
+  .qp-confetti {
+    display: none;
+  }
+}
+
+/* Hide celebration effects in printed receipts */
+@media print {
+  .qp-confetti,
+  .qp-success-glow {
+    display: none !important;
+  }
+}
+/* ===================================
+   QUICKPAY LANDING PAGE ANIMATIONS
+=================================== */
+
+/* Floating Dashboard */
+@keyframes landingFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.landing-float {
+  animation: landingFloat 6s ease-in-out infinite;
+}
+
+.landing-float-delayed {
+  animation: landingFloat 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Fade In Animation */
+@keyframes landingFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.landing-fade-up {
+  animation: landingFadeUp 0.9s ease-out both;
+}
+
+/* Smooth Anchor Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessible Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .landing-float,
+  .landing-float-delayed,
+  .landing-fade-up {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* Merchant stationery */
+@theme {
+  --color-emerald-50:#eff2fd; --color-emerald-100:#e1e7fc; --color-emerald-200:#c1cff9;
+  --color-emerald-300:#a3b7ff; --color-emerald-400:#92aaff; --color-emerald-500:#4969d9;
+  --color-emerald-600:#284ac3; --color-emerald-700:#213da3;
+  --color-slate-950:#192336; --color-slate-900:#202a3a; --color-slate-200:#d9dcd9;
+  --radius-xl:6px; --radius-2xl:8px; --radius-3xl:10px;
+  --shadow-sm:none; --shadow-lg:none; --shadow-xl:none; --shadow-2xl:none;
+}
+:root,body {color:#202a3a;background:#f6f5ef}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {outline:3px solid #718ae2;outline-offset:3px}
+.wordmark {font:italic bold 34px/1 Georgia,serif;letter-spacing:-2.5px}
+.public-site {max-width:1600px;margin:auto;padding:0 clamp(20px,5vw,88px)}
+.mast,.public-foot,.ticket-head,.ticket-buttons {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mast {height:82px;border-bottom:1px solid #b8babb}
+.wordmark span,.intro em {color:#294bc4}
+.plain-action,.ink-action {display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:14px;font-weight:650}
+.plain-action {padding:8px 0}
+.ink-action {background:#284ac3;color:white;border-radius:4px;padding:14px 20px}
+.ink-action:hover {background:#193693}
+.spread {display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;min-height:calc(100svh - 150px);padding:48px 0}
+.intro h1 {font:400 clamp(54px,7.5vw,116px)/.99 Georgia,serif;letter-spacing:-.068em}
+.intro p {max-width:400px;font-size:18px;line-height:1.6;margin:28px 0;color:#47505c}
+.ticket-bed {background-color:#dce3fb;background-image:linear-gradient(#bdcaed 1px,transparent 1px),linear-gradient(90deg,#bdcaed 1px,transparent 1px);background-size:26px 26px;padding:clamp(20px,4vw,68px);display:grid;place-items:center}
+.ticket {background:#fffef9;width:100%;max-width:370px;padding:28px 30px 20px;border:1px solid #9aa9d0;box-shadow:6px 7px 0 #aebbe0}
+.ticket-head {padding-bottom:18px;border-bottom:1px solid #252c3b}
+.ticket-head .wordmark {font-size:29px}
+.ticket-head>span:last-child,.ticket-label,.ticket footer,.rail-foot,.public-foot span {font:12px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+.ticket h2,.auth-title,.setup-note h1 {font:normal 30px/1.12 Georgia,serif;letter-spacing:-1px;margin:24px 0}
+.ticket label {display:block;margin-bottom:15px;font-size:13px;font-weight:600}
+.ticket input {display:block;width:100%;padding:9px 10px;margin-top:5px;background:white;border:1px solid #a9aeb6;border-radius:3px;font-size:16px}
+.ticket form button {width:100%}
+.ticket footer {border-top:1px dashed #a6a6a0;margin-top:22px;padding-top:13px;color:#515967}
+.ticket-total {font:32px Georgia,serif;margin:18px 0}
+.ticket strong,.ticket-total {overflow-wrap:anywhere}
+.public-foot {border-top:1px solid #b8babb;min-height:64px}
+.auth-page,.checkout-page {background:#ecefe9;padding-top:84px;padding-bottom:45px}
+.auth-page>div,.checkout-page>div {border:1px solid #bdc4c4;border-top:4px solid #284ac3}
+.workspace {background:#f6f5ef}
+.workspace main {max-width:1560px}
+.workspace header {padding-bottom:24px;border-bottom:1px solid #c8ccc8}
+.workspace header h1,.workspace main h2,.checkout-page h1,#payment-receipt h2 {font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em}
+.workspace header h1 {font-size:clamp(34px,4vw,54px)}
+.rail-foot {margin-top:auto;padding:18px 4px 0;border-top:1px solid #495369;color:#cad3e3}
+.ledger-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #202a3a;border-bottom:1px solid #c8ccc8;background:#fffef9}
+.ledger-stat {padding:20px;border-right:1px solid #d9dcd9}
+.ledger-stat div {display:flex;align-items:center;gap:8px;font-size:13px;color:#4e5866}
+.ledger-stat strong {display:block;margin-top:10px;font-size:clamp(21px,2vw,32px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.workspace table {font-variant-numeric:tabular-nums}
+#payment-receipt {border-style:dashed;background:#fffef9}
+.setup-note {max-width:550px;margin:12vh auto;padding:24px}
+@media(max-width:1050px){.ledger-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.spread{grid-template-columns:1fr;padding:40px 0 30px;gap:32px}.mast{height:66px}.ticket-bed{padding:25px}.intro p{margin:20px 0}.ticket{padding:22px}.ledger-stat{padding:14px}.public-foot span{font-size:10px}}
+
+/* Merchant counter theme */
+@theme {
+  --color-slate-950:#092e30; --color-slate-900:#123b3c; --color-slate-800:#214c4c;
+  --color-slate-700:#365958; --color-slate-600:#4b6866; --color-slate-500:#536d69;
+  --color-slate-400:#93aaa6; --color-slate-300:#c5d5cf; --color-slate-200:#d9e2da;
+  --color-slate-100:#edf1e9; --color-slate-50:#f7f8f2;
+  --color-emerald-950:#083536; --color-emerald-900:#104748; --color-emerald-700:#105554;
+  --color-emerald-600:#176664; --color-emerald-500:#247b76; --color-emerald-400:#80c9b7;
+  --color-emerald-300:#a5dfcc; --color-emerald-200:#c1e6d7; --color-emerald-100:#d9eee3;
+  --color-emerald-50:#edf6ef;
+}
+:root {
+  --counter-screen: radial-gradient(ellipse at 115% 138%,transparent 45%,#ffffff12 45.5% 52%,transparent 52.5%),linear-gradient(145deg,#104b4e,#216b69 65%,#154e50);
+  --counter-yellow:#f4dc91;
+}
+body,.public-site {background:#faf7ec;color:#103b3c}
+.mast,.public-foot {border-color:#b9c8bc}
+.intro h1 {font-family:Arial,sans-serif;font-weight:650;letter-spacing:-.065em}
+.wordmark span,.intro em {color:#176664}
+.intro p,.ledger-stat div {color:#48605b}
+.ink-action,.auth-page button[type=submit],.workspace form button[type=submit],.checkout-page .qp-pay {
+  color:#163b34;background:var(--counter-yellow);border:1px solid #d5ba70;border-radius:9px;
+}
+.ink-action:hover,.auth-page button[type=submit]:hover,.workspace form button[type=submit]:hover,.checkout-page .qp-pay:hover {background:#ffe9a9}
+.ticket-bed {perspective:1100px;background:radial-gradient(ellipse at 50% 75%,#c7d5c7,#e8ecdf 70%);border-radius:28px;padding:clamp(25px,5vw,70px)}
+.ticket {
+  background:var(--counter-screen);color:#fffdf1;border:11px solid #25302e;border-radius:25px;
+  padding:clamp(19px,3vw,30px);box-shadow:1px 1px 0 2px #68716a,5px 7px 0 2px #172522,14px 21px 25px -12px #223e3355;
+  transform:rotateY(-9deg) rotateX(4deg) rotateZ(-2deg);transition:transform 220ms ease;
+}
+.ticket:focus-within {transform:none}
+.ticket-head,.ticket footer {border-color:#ffffff50}
+.ticket h2,.qp-accepted h2 {font-family:Arial,sans-serif;font-weight:600}
+.ticket footer,.ticket label,.ticket-label {color:#dcece2}
+.ticket input {color:#133b39;background:#f8fbf3;border-radius:7px}
+.ticket-total {color:var(--counter-yellow)}
+.workspace,.auth-page,.checkout-page {background:#eef1e7}
+.workspace aside {background:#0b3638}
+.workspace aside button[aria-current=page] {background:var(--counter-yellow);color:#173e37}
+.workspace aside button[aria-current=page] svg {color:inherit}
+.ledger-stats {border-top:3px solid #225d58;background:#fffdf4}
+.auth-page>div,.checkout-page>div {border:5px solid #273a36;border-radius:22px;background:#fffdf5;box-shadow:0 4px 0 #87968b,0 18px 35px -24px #123d37}
+.checkout-page>div>div:first-child,.qp-accepted,.qp-stand {background:var(--counter-screen);color:#fffdf3}
+.qp-stand {max-width:315px;margin:20px auto 26px;padding:24px 18px 19px;text-align:center;border-radius:17px 17px 7px 7px;border-bottom:6px solid #103b3d;box-shadow:0 7px 0 -3px #96a99a,0 18px 24px -17px #143d35aa}
+.qp-stand h3 {font-size:23px;font-weight:650}
+.qp-paper {width:fit-content;max-width:100%;margin:16px auto;padding:8px;background:white;border-radius:10px}
+.qp-paper svg {display:block;max-width:100%;height:auto}
+.qp-stand p {display:inline-block;padding:6px 13px;background:var(--counter-yellow);color:#123c35;border-radius:99px;font-size:13px}
+.qp-accepted {position:relative;overflow:hidden;text-align:center;padding:30px 18px;border-radius:15px}
+.qp-accepted-mark {display:grid;place-items:center;width:62px;height:62px;margin:0 auto 16px;border:2px solid #d7efdc;border-radius:50%}
+.qp-accepted h2 {font-size:clamp(23px,4vw,30px)}
+.qp-accepted strong {display:block;margin:10px 0 4px;font-size:32px}
+.qp-accepted p {color:#d9eade;font-size:13px}
+#payment-receipt {background:#fffdf3;border:1px dashed #96aa9b;border-radius:10px}
+@media(max-width:640px){.ticket-bed{padding:22px 15px 27px}.ticket{transform:none}}
+@media(prefers-reduced-motion:reduce){.ticket{transform:none;transition:none}}
+@media print{#payment-receipt{background:white;border:none}}
